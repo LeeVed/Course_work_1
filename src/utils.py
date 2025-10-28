@@ -113,9 +113,9 @@ def get_top_transactions(transactions: DataFrame) -> list[dict]:
 def get_currency_rate(path_to_json: str) -> list[dict]:
     """Функция принимает path_to_json и получает курс валют и переводит в рубли через API"""
     api_key = os.getenv("API_KEY")
-    if not api_key:
-        logger.error("API_KEY не найден")
-        raise Exception("API_KEY не найден в переменных окружения")
+    # if not api_key:
+    #     logger.error("API_KEY не найден")
+    #     raise Exception("API_KEY не найден в переменных окружения")
 
     url = "https://api.twelvedata.com/exchange_rate"
     currency_rates = []
