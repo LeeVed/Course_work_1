@@ -74,19 +74,21 @@ def get_card_info(transactions: DataFrame) -> list[dict]:
     список карт (последние 4 цифры карты),
     общую сумму расходов,
     кешбэк (1 рубль на каждые 100 рублей)."""
-
+    # Группируем данные по номеру карты и суммируем расходы
+    total_df = transactions[["Номер карты", "Сумма операции с округлением"]].groupby("Номер карты").sum().reset_index()
     card_info_list = []
-    for i, row in transactions.iterrows():
-        serious_row = row
-        four_last_digits = str(serious_row["Номер карты"]).replace("*", "")
-        total_spent_amount = serious_row["Сумма операции с округлением"]
+    for i, row in total_df.iterrows():
+        four_last_digits = str(row["Номер карты"]).replace("*", "")
+        total_spent_amount = row["Сумма операции с округлением"]
         cashback = total_spent_amount // 100
+
         card_data = {
             "four_last_digits": four_last_digits,
             "total_spent_amount": total_spent_amount,
             "cashback": cashback,
         }
         card_info_list.append(card_data)
+
     logger.info("список карт с расходами и кэшбэком")
     return card_info_list
 

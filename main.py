@@ -1,5 +1,4 @@
-from pprint import pprint
-
+import json
 import pandas as pd
 
 from config import PATH_TO_EXCEL
@@ -11,6 +10,6 @@ df = pd.read_excel(PATH_TO_EXCEL)  # читаем файл xlsx и получа�
 list_dict = df.to_dict(orient="records")  # преобразуем df в список словарей
 
 if __name__ == "__main__":
-    pprint(main_page("2021-05-02 15:30:00"))
-    pprint(search_by_str("супермаркеты", list_dict))
-    pprint(spending_by_category(df, "Аптеки", "04.05.2021"))
+    print(json.dumps(main_page("2021-12-12 15:30:00"), ensure_ascii=False, indent=4))
+    print(search_by_str("супермаркеты", list_dict))
+    print(spending_by_category(df, "Аптеки", "04.05.2021"))
